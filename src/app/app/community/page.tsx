@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -173,8 +172,7 @@ export default function CommunityPage() {
   };
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left max-w-4xl mx-auto">
+    <div className="space-y-6 text-left max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -350,6 +348,5 @@ export default function CommunityPage() {
           )}
         </div>
       </div>
-    </LearnerLayout>
   );
 }

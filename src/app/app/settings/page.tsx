@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -96,8 +95,7 @@ export default function AccountSettingsPage() {
   };
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left max-w-4xl mx-auto">
+    <div className="space-y-6 text-left max-w-4xl mx-auto">
         <div>
           <Badge variant="brand" size="md" className="mb-2">
             ACCOUNT SETTINGS
@@ -290,6 +288,5 @@ export default function AccountSettingsPage() {
           </Card>
         )}
       </div>
-    </LearnerLayout>
   );
 }

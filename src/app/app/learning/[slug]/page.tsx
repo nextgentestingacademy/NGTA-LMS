@@ -160,9 +160,9 @@ export default function ClassroomPlayerPage({ params }: ClassroomPlayerPageProps
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col selection:bg-brand-500 selection:text-white">
+    <div className="min-h-[calc(100vh-4rem)] bg-slate-950 text-white flex flex-col selection:bg-brand-500 selection:text-white">
       {/* 1. DISTRACTION-FREE TOP CLASSROOM BAR */}
-      <header className="h-16 border-b border-slate-800 bg-slate-900 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-40">
+      <header className="h-16 border-b border-slate-800 bg-slate-900 px-4 sm:px-6 flex items-center justify-between gap-2 sticky top-16 z-20">
         <div className="flex items-center gap-3">
           <Link href="/app/dashboard">
             <Button

@@ -15,11 +15,13 @@ export interface FilterCategory {
 export interface CourseFilterSidebarProps {
   categories: FilterCategory[];
   totalCoursesCount: number;
+  basePath?: string;
 }
 
 export const CourseFilterSidebar: React.FC<CourseFilterSidebarProps> = ({
   categories,
   totalCoursesCount,
+  basePath = "/courses",
 }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -40,7 +42,8 @@ export const CourseFilterSidebar: React.FC<CourseFilterSidebarProps> = ({
     } else {
       params.delete(key);
     }
-    router.push(`/courses?${params.toString()}`);
+    const query = params.toString();
+    router.push(query ? `${basePath}?${query}` : basePath);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -50,7 +53,7 @@ export const CourseFilterSidebar: React.FC<CourseFilterSidebarProps> = ({
 
   const resetAllFilters = () => {
     setSearchInput("");
-    router.push("/courses");
+    router.push(basePath);
   };
 
   const hasActiveFilters =

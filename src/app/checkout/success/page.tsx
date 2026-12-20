@@ -59,7 +59,7 @@ function SuccessContent() {
               Go to Learner Dashboard
             </Button>
           </Link>
-          <Link href="/courses" className="flex-1">
+          <Link href="/app/courses" className="flex-1">
             <Button variant="outline" size="lg" className="w-full">
               Browse More Courses
             </Button>

@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,8 +21,7 @@ export default async function LearnerLiveSessionsPage() {
   });
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left max-w-7xl mx-auto">
+    <div className="space-y-6 text-left max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <Badge variant="cyan" size="md" className="mb-2">
@@ -74,6 +72,5 @@ export default async function LearnerLiveSessionsPage() {
           </div>
         )}
       </div>
-    </LearnerLayout>
   );
 }

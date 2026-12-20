@@ -75,9 +75,9 @@ export default function QuizAssessmentPage({ params }: QuizPageProps) {
   const seconds = timeLeft % 60;
 
   return (
-    <div className="min-h-screen bg-surface-bg flex flex-col">
+    <div className="min-h-[calc(100vh-4rem)] bg-surface-bg flex flex-col">
       {/* Top Header */}
-      <header className="h-16 bg-white border-b border-surface-border px-4 sm:px-8 flex items-center justify-between sticky top-0 z-30">
+      <header className="h-16 bg-white border-b border-surface-border px-4 sm:px-8 flex items-center justify-between gap-2 sticky top-16 z-20">
         <Link href={`/app/learning/${params.slug}`}>
           <Button variant="ghost" size="sm" leftIcon={<ArrowLeft className="w-4 h-4" />}>
             Back to Classroom

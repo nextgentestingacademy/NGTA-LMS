@@ -1,5 +1,4 @@
 import React from "react";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Zap, Flame, Award, Medal } from "lucide-react";
@@ -16,8 +15,7 @@ export default function LeaderboardPage() {
   ];
 
   return (
-    <LearnerLayout>
-      <div className="space-y-8 text-left max-w-4xl mx-auto">
+    <div className="space-y-8 text-left max-w-4xl mx-auto">
         <div>
           <Badge variant="brand" size="md" className="mb-2">
             GLOBAL RANKINGS
@@ -97,6 +95,5 @@ export default function LeaderboardPage() {
           </div>
         </Card>
       </div>
-    </LearnerLayout>
   );
 }

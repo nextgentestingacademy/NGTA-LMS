@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -77,8 +76,7 @@ export default async function MyCoursesPage() {
   const enrollments = user?.enrollments || [];
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left max-w-7xl mx-auto">
+    <div className="space-y-6 text-left max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <Badge variant="brand" size="md" className="mb-2">
@@ -92,7 +90,7 @@ export default async function MyCoursesPage() {
             </p>
           </div>
 
-          <Link href="/courses">
+          <Link href="/app/courses">
             <Button variant="outline" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
               Explore More Courses
             </Button>
@@ -106,7 +104,7 @@ export default async function MyCoursesPage() {
             description="You are not enrolled in any courses. Browse our directory of high-impact SDET courses to start learning."
             action={{
               label: "Browse Course Catalog",
-              href: "/courses",
+              href: "/app/courses",
             }}
           />
         ) : (
@@ -179,6 +177,5 @@ export default async function MyCoursesPage() {
           </div>
         )}
       </div>
-    </LearnerLayout>
   );
 }

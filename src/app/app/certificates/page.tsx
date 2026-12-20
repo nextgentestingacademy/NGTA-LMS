@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Badge } from "@/components/ui/badge";
 import { CertificateCard } from "@/components/domain/certificate-card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -19,8 +18,7 @@ export default async function LearnerCertificatesPage() {
   });
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left">
+    <div className="space-y-6 text-left max-w-7xl mx-auto">
         <div>
           <Badge variant="brand" size="md" className="mb-2">
             ACCREDITATIONS
@@ -59,6 +57,5 @@ export default async function LearnerCertificatesPage() {
           </div>
         )}
       </div>
-    </LearnerLayout>
   );
 }

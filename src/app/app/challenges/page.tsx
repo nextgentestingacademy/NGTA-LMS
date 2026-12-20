@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -48,8 +47,7 @@ export default function ChallengesPage() {
   };
 
   return (
-    <LearnerLayout>
-      <div className="space-y-6 text-left max-w-4xl mx-auto">
+    <div className="space-y-6 text-left max-w-4xl mx-auto">
         <div>
           <Badge variant="brand" size="md" className="mb-2">
             HABIT ACCELERATOR
@@ -117,6 +115,5 @@ export default function ChallengesPage() {
           </div>
         </div>
       </div>
-    </LearnerLayout>
   );
 }

@@ -20,6 +20,7 @@ export interface CourseCardProps {
   thumbnailUrl?: string | null;
   rating?: number;
   reviewCount?: number;
+  basePath?: string;
 }
 
 export const CourseCard: React.FC<CourseCardProps> = ({
@@ -36,6 +37,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
   thumbnailUrl,
   rating = 4.9,
   reviewCount = 340,
+  basePath = "/courses",
 }) => {
   return (
     <Card hoverable className="flex flex-col overflow-hidden p-0 text-left border-surface-border">
@@ -108,7 +110,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
               </span>
             )}
           </div>
-          <Link href={`/courses/${slug}`}>
+          <Link href={`${basePath}/${slug}`}>
             <Button variant="primary" size="sm">
               Enroll Now
             </Button>

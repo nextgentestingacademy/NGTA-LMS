@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { LearnerLayout } from "@/components/layout/learner-layout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -143,8 +142,7 @@ export default async function LearnerDashboard() {
   const activeSubscription = user?.subscriptions?.find((s) => s.status === "ACTIVE");
 
   return (
-    <LearnerLayout>
-      <div className="space-y-8 text-left max-w-7xl mx-auto">
+    <div className="space-y-8 text-left max-w-7xl mx-auto">
         {/* =========================================================================
             1. PERSONALIZED COMMAND HEADER
            ========================================================================= */}
@@ -401,6 +399,5 @@ export default async function LearnerDashboard() {
           </Card>
         </div>
       </div>
-    </LearnerLayout>
   );
 }

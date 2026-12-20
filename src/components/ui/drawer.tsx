@@ -1,45 +1,80 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 
 export interface DrawerProps {
+  id?: string;
   isOpen: boolean;
   onClose: () => void;
   title?: string;
   description?: string;
+  ariaLabel?: string;
   position?: "left" | "right" | "bottom";
   size?: "sm" | "md" | "lg" | "full";
+  showHeader?: boolean;
+  bodyClassName?: string;
+  className?: string;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
   children: React.ReactNode;
 }
 
 export const Drawer: React.FC<DrawerProps> = ({
+  id,
   isOpen,
   onClose,
   title,
   description,
+  ariaLabel,
   position = "right",
   size = "md",
+  showHeader = true,
+  bodyClassName,
+  className,
+  returnFocusRef,
   children,
 }) => {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         onClose();
       }
     };
+
     if (isOpen) {
+      if (!wasOpenRef.current) {
+        previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+      }
       document.body.style.overflow = "hidden";
-    } else {
+      window.addEventListener("keydown", handleKeyDown);
+      requestAnimationFrame(() => {
+        const focusable = panelRef.current?.querySelector<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable) {
+          focusable.focus();
+        } else {
+          panelRef.current?.focus();
+        }
+      });
+    } else if (wasOpenRef.current) {
       document.body.style.overflow = "";
+      const target = returnFocusRef?.current ?? previouslyFocusedRef.current;
+      target?.focus?.();
     }
-    window.addEventListener("keydown", handleKeyDown);
+
+    wasOpenRef.current = isOpen;
+
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, returnFocusRef]);
 
   if (!isOpen) return null;
 
@@ -50,7 +85,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   };
 
   const sizeStyles = {
-    sm: position === "bottom" ? "h-64" : "max-w-sm w-full",
+    sm: position === "bottom" ? "h-64" : "max-w-[280px] w-[85vw]",
     md: position === "bottom" ? "h-96" : "max-w-md w-full",
     lg: position === "bottom" ? "h-[80vh]" : "max-w-xl w-full",
     full: "w-full h-full",
@@ -61,30 +96,41 @@ export const Drawer: React.FC<DrawerProps> = ({
       <div
         className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
         onClick={onClose}
+        aria-hidden="true"
       />
       <div
+        id={id}
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={ariaLabel || title || "Navigation drawer"}
+        tabIndex={-1}
         className={cn(
-          "fixed bg-white shadow-flyout flex flex-col z-10 transition-transform duration-300 ease-out text-left",
+          "fixed bg-white shadow-flyout flex flex-col z-10 transition-transform duration-300 ease-out text-left outline-none",
           positionStyles[position],
-          sizeStyles[size]
+          sizeStyles[size],
+          className
         )}
       >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between p-5 border-b border-surface-border shrink-0">
-          <div>
-            {title && <h3 className="font-heading text-base font-bold text-slate-900">{title}</h3>}
-            {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
+        {showHeader && (
+          <div className="flex items-center justify-between p-5 border-b border-surface-border shrink-0">
+            <div>
+              {title && <h3 className="font-heading text-base font-bold text-slate-900">{title}</h3>}
+              {description && <p className="text-xs text-slate-500 mt-0.5">{description}</p>}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close drawer"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-          <button
-            onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+        )}
 
         {/* Drawer Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-5">{children}</div>
+        <div className={cn("flex-1 overflow-y-auto", bodyClassName ?? "p-5")}>{children}</div>
       </div>
     </div>
   );
