@@ -16,6 +16,7 @@ export interface InstructorCardProps {
   totalStudents?: number;
   totalCourses?: number;
   consultationFee?: number;
+  hideBookingCta?: boolean;
 }
 
 export const InstructorCard: React.FC<InstructorCardProps> = ({
@@ -28,6 +29,7 @@ export const InstructorCard: React.FC<InstructorCardProps> = ({
   totalStudents = 1240,
   totalCourses = 4,
   consultationFee = 1999,
+  hideBookingCta = false,
 }) => {
   return (
     <Card hoverable className="p-6 border-surface-border text-left flex flex-col justify-between space-y-4">
@@ -56,11 +58,13 @@ export const InstructorCard: React.FC<InstructorCardProps> = ({
           <span className="text-[10px] text-slate-400 block uppercase font-bold">1-on-1 Mentorship</span>
           <span className="font-heading text-lg font-extrabold text-slate-900">₹{consultationFee}</span>
         </div>
-        <Link href={`/checkout/consultation/${id}`}>
-          <Button variant="primary" size="sm" leftIcon={<Calendar className="w-3.5 h-3.5" />}>
-            Book Session
-          </Button>
-        </Link>
+        {!hideBookingCta && (
+          <Link href={`/checkout/consultation/${id}`}>
+            <Button variant="primary" size="sm" leftIcon={<Calendar className="w-3.5 h-3.5" />}>
+              Book Session
+            </Button>
+          </Link>
+        )}
       </div>
     </Card>
   );

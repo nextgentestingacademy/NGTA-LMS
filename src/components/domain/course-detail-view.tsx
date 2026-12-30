@@ -24,18 +24,29 @@ import {
 import { prisma } from "@/lib/prisma";
 import { formatCurrency, formatDuration } from "@/lib/utils";
 import { verifyToken } from "@/lib/auth";
+import { CourseStatusBadge } from "@/components/ui/course-status-badge";
+import { FreePreviewButton } from "@/components/domain/free-preview-button";
 
 export interface CourseDetailViewProps {
   slug: string;
   basePath?: string;
   embedded?: boolean;
+  viewerRole?: "ADMIN" | "INSTRUCTOR" | "LEARNER" | "PUBLIC";
 }
 
 export async function CourseDetailView({
   slug,
   basePath = "/courses",
   embedded = false,
+  viewerRole = "PUBLIC",
 }: CourseDetailViewProps) {
+  const isStaffViewer = viewerRole === "ADMIN" || viewerRole === "INSTRUCTOR";
+  const backLabel =
+    viewerRole === "ADMIN"
+      ? "Back to Masterclass Governance"
+      : viewerRole === "INSTRUCTOR"
+      ? "Back to Instructor Studio"
+      : "Back to Course Catalogue";
   const course = await prisma.course.findUnique({
     where: { slug },
     include: {
@@ -144,7 +155,7 @@ export async function CourseDetailView({
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Course Catalogue</span>
+                <span>{backLabel}</span>
               </Link>
             </div>
           )}
@@ -239,8 +250,20 @@ export async function CourseDetailView({
                     )}
                   </div>
 
-                  {/* Dynamic CTA depending on entitlement */}
-                  {isEnrolled || hasVipAccess ? (
+                  {/* Dynamic CTA depending on role & entitlement */}
+                  {isStaffViewer ? (
+                    <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-slate-600">Course Status</span>
+                        <CourseStatusBadge status={course.status} />
+                      </div>
+                      <Link href={basePath} className="block">
+                        <Button variant="primary" size="lg" className="w-full font-bold" leftIcon={<ArrowLeft className="w-4 h-4" />}>
+                          {backLabel}
+                        </Button>
+                      </Link>
+                    </div>
+                  ) : isEnrolled || hasVipAccess ? (
                     <Link href={`/app/learning/${course.slug}`} className="block">
                       <Button variant="glow" size="lg" className="w-full font-bold" leftIcon={<PlayCircle className="w-4 h-4" />}>
                         {isEnrolled ? "Continue Learning" : "Access via VIP Membership"}
@@ -380,9 +403,7 @@ export async function CourseDetailView({
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
                             {lesson.isFreePreview ? (
-                              <Badge variant="cyan" size="sm">
-                                FREE PREVIEW
-                              </Badge>
+                              <FreePreviewButton title={lesson.title} videoUrl={lesson.videoUrl} />
                             ) : (
                               <Lock className="w-3.5 h-3.5 text-slate-400" />
                             )}
@@ -415,12 +436,13 @@ export async function CourseDetailView({
                 totalStudents={1240}
                 totalCourses={4}
                 consultationFee={1999}
+                hideBookingCta={isStaffViewer}
               />
             </div>
           )}
 
-          {/* Related Courses Section */}
-          {relatedCourses.length > 0 && (
+          {/* Related Courses Section (Learner / Public only) */}
+          {!isStaffViewer && relatedCourses.length > 0 && (
             <div className="space-y-6 pt-6 border-t border-slate-200">
               <h3 className="font-heading text-lg font-bold text-slate-900">You May Also Be Interested In</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -454,32 +476,34 @@ export async function CourseDetailView({
         </div>
       </div>
 
-      {/* Mobile Sticky Bottom Enrollment Bar */}
-      <div
-        className={`fixed inset-x-0 bg-white/95 backdrop-blur-md border-t border-surface-border p-3.5 px-4 z-30 lg:hidden shadow-flyout flex items-center justify-between ${
-          embedded ? "bottom-[58px]" : "bottom-0 z-40"
-        }`}
-      >
-        <div>
-          <span className="text-[10px] text-slate-400 block font-semibold uppercase">Total Investment</span>
-          <span className="font-heading text-lg font-black text-slate-900">
-            {formatCurrency(course.discountPrice || course.price)}
-          </span>
+      {/* Mobile Sticky Bottom Enrollment Bar (hidden for Admin/Instructor) */}
+      {!isStaffViewer && (
+        <div
+          className={`fixed inset-x-0 bg-white/95 backdrop-blur-md border-t border-surface-border p-3.5 px-4 z-30 lg:hidden shadow-flyout flex items-center justify-between ${
+            embedded ? "bottom-[58px]" : "bottom-0 z-40"
+          }`}
+        >
+          <div>
+            <span className="text-[10px] text-slate-400 block font-semibold uppercase">Total Investment</span>
+            <span className="font-heading text-lg font-black text-slate-900">
+              {formatCurrency(course.discountPrice || course.price)}
+            </span>
+          </div>
+          {isEnrolled || hasVipAccess ? (
+            <Link href={`/app/learning/${course.slug}`}>
+              <Button variant="glow" size="md" className="font-bold">
+                Continue Learning
+              </Button>
+            </Link>
+          ) : (
+            <Link href={`/checkout/course/${course.id}`}>
+              <Button variant="glow" size="md" className="font-bold">
+                Enroll Now
+              </Button>
+            </Link>
+          )}
         </div>
-        {isEnrolled || hasVipAccess ? (
-          <Link href={`/app/learning/${course.slug}`}>
-            <Button variant="glow" size="md" className="font-bold">
-              Continue Learning
-            </Button>
-          </Link>
-        ) : (
-          <Link href={`/checkout/course/${course.id}`}>
-            <Button variant="glow" size="md" className="font-bold">
-              Enroll Now
-            </Button>
-          </Link>
-        )}
-      </div>
+      )}
     </div>
   );
 }
